@@ -1,0 +1,230 @@
+***AUTHOR NOTE:
+***My filenames will differ from yours. Dirt was my first save slot that died in the Old Yharnam trap and Dawg is the slot that took it's place for me.
+***If you are not familiar with Linux, I cannot recommend enough having an LLM like ChatGPT or Claude help you locate the proper files and write the proper commands for your
+***Respective file. It will absolutely aid you in not bricking your new save file or emulator entirely.
+***Happy Hunting
+====================================================
+BLOODBORNE / SHADPS4 EMERGENCY RECOVERY PROCEDURE
+(DIRTCON 5)
+====================================================
+
+SYMPTOMS:
+
+- Character appears in load menu
+- Loading icon spins a few times then freezes
+- Game crashes while loading character
+- Other characters still load normally
+- RAM/VRAM usage skyrockets during load
+
+IMPORTANT:
+
+STOP ATTEMPTING TO LOAD THE CHARACTER.
+
+Repeated launches may overwrite useful recovery data.
+
+====================================================
+STEP 1 - CLOSE SHADPS4
+====================================================
+
+Close Bloodborne.
+Close shadPS4 completely.
+
+====================================================
+STEP 2 - OPEN SAVE FOLDER
+====================================================
+
+Navigate to:
+
+~/.local/share/shadPS4/home/1000/savedata/CUSA00900/SPRJ0005
+
+Open Konsole in this folder.
+
+Verify location:
+
+pwd
+
+Expected output:
+
+/home/deck/.local/share/shadPS4/home/1000/savedata/CUSA00900/SPRJ0005
+
+====================================================
+STEP 3 - IDENTIFY ACTIVE SAVE
+====================================================
+
+Run:
+
+ls -lht userdata*
+
+Usually:
+
+userdata0000 = character slot 1
+userdata0001 = character slot 2
+
+To identify a save:
+
+md5sum userdata0000 userdata0001
+
+Different hashes = different characters.
+
+Current known mapping:
+
+userdata0001 = DAWG
+
+====================================================
+STEP 4 - PRESERVE BROKEN SAVE
+====================================================
+
+Before changing anything:
+
+mv userdata0001 userdata0001.broken
+
+This preserves the corrupted save for future recovery attempts.
+
+====================================================
+STEP 5 - RESTORE BACKUP
+====================================================
+
+Restore Dawg backup:
+
+cp ~/Documents/BloodborneBackups/Dawg_Gascoigne_Backup userdata0001
+
+Verify file exists:
+
+ls -lh userdata0001
+
+====================================================
+STEP 6 - TEST
+====================================================
+
+Launch shadPS4.
+
+Attempt to load character.
+
+If successful:
+
+Continue playing.
+
+If unsuccessful:
+
+Proceed to STEP 7.
+
+====================================================
+STEP 7 - CHECK SHADPS4 AUTO BACKUPS
+====================================================
+
+List backups:
+
+ls -lht backup*
+
+Typical files:
+
+backup0000
+backup0001
+backup0010
+
+Check hashes:
+
+md5sum backup* userdata*
+
+Look for a backup with a different hash from the corrupted save.
+
+====================================================
+STEP 8 - TRY ALTERNATE BACKUP
+====================================================
+
+Preserve current file:
+
+mv userdata0001 userdata0001.failed
+
+Restore backup:
+
+cp backup0000 userdata0001
+
+(or backup0001 if desired)
+
+Launch game and test.
+
+====================================================
+STEP 9 - IF EVERYTHING FAILS
+====================================================
+
+Character save is likely corrupted beyond available backups.
+
+Restore latest known good manual backup:
+
+cp ~/Documents/BloodborneBackups/Dawg_Gascoigne_Backup userdata0001
+
+Accept progress loss.
+
+Do NOT continue launching corrupted save repeatedly.
+
+====================================================
+ROUTINE BACKUP PROCEDURE
+====================================================
+
+After every major milestone:
+
+- Gascoigne
+- Blood-Starved Beast
+- Amelia
+- Shadows
+- Rom
+- One Reborn
+- DLC entry
+
+Open save folder.
+
+Create backup:
+
+cp userdata0001 \
+~/Documents/BloodborneBackups/Dawg_<Milestone>
+
+Examples:
+
+Dawg_Gascoigne
+Dawg_BSB
+Dawg_Amelia
+Dawg_Shadows
+Dawg_Rom
+
+====================================================
+MEMORY LEAK SURVIVAL RULES
+====================================================
+
+Known shadPS4 Bloodborne memory leak exists.
+
+Watch RAM/VRAM.
+
+Safe-ish:
+RAM 7-11 GB
+VRAM 3-5 GB
+
+Danger:
+RAM 12-14 GB
+VRAM 6-7 GB
+
+At danger levels:
+
+1. Reach lamp.
+2. Quit Bloodborne.
+3. Close shadPS4.
+4. Relaunch emulator.
+5. Continue playing.
+
+Never push toward full 16 GB RAM.
+
+====================================================
+CURRENT STATUS
+====================================================
+
+Character Name: DAWG
+Current Save Slot: userdata0001
+
+Known Corrupted Character:
+DIRT (this was my corrupted file but)
+
+Known Problem Area:
+OLD YHARNAM
+
+Dirt died so Dawg could live.
+====================================================
